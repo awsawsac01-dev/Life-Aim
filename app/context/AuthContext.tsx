@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       if (response.ok) {
         const data = await response.json();
-        setUser(data);
+        setUser(data.user || data);
       }
     } catch (error) {
       console.error('[v0] Auth check failed:', error);
@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       if (!response.ok) throw new Error('Login failed');
       const data = await response.json();
-      setUser(data);
+      setUser(data.user || data);
     } finally {
       setIsLoading(false);
     }
@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       if (!response.ok) throw new Error('Signup failed');
       const data = await response.json();
-      setUser(data);
+      setUser(data.user || data);
     } finally {
       setIsLoading(false);
     }

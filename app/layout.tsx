@@ -1,6 +1,7 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { AuthProvider } from './context/AuthContext'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -10,8 +11,6 @@ export const metadata: Metadata = {
   title: 'ProDash - Modern SaaS Platform',
   description: 'Premium role-based dashboard platform for clients and administrators',
   generator: 'v0.app',
-  viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
-  themeColor: '#0f172a',
   icons: {
     icon: [
       {
@@ -31,6 +30,12 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0f172a',
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -39,7 +44,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark bg-background scroll-smooth">
       <body className="font-sans antialiased bg-background text-foreground">
-        {children}
+        <AuthProvider>
+          {children}
+        </AuthProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
