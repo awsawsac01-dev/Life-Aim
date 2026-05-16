@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -11,12 +11,9 @@ import { Eye, EyeOff, Loader2, ArrowLeft } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { signup } = useAuth();
 
-  const [role, setRole] = useState<'client' | 'owner'>(
-    (searchParams.get('role') as 'client' | 'owner') || 'client'
-  );
+  const [role, setRole] = useState<'client' | 'owner'>('client');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
