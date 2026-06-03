@@ -1,135 +1,241 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { DashboardSidebar } from '@/components/DashboardSidebar';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { useAuth } from '@/app/context/AuthContext';
-import { User, Mail, Calendar, Loader2 } from 'lucide-react';
+import React, { useState } from "react";
+
+import { DashboardSidebar } from "@/components/DashboardSidebar";
+
+import {
+  Heart,
+  Instagram,
+  Music2,
+  Youtube,
+  MessageCircle,
+  Share2,
+  User,
+  Camera,
+} from "lucide-react";
 
 export default function ClientProfilePage() {
-  const { user, updateProfile } = useAuth();
-  const [formData, setFormData] = useState({
-    name: user?.name || '',
-    email: user?.email || '',
-  });
-  const [isLoading, setIsLoading] = useState(false);
-  const [message, setMessage] = useState('');
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setMessage('');
-
-    try {
-      await updateProfile(formData);
-      setMessage('Profile updated successfully!');
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Failed to update profile');
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const [profileImage, setProfileImage] = useState<string | null>(null);
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-background">
+    <div className="flex min-h-screen bg-white -ml-70">
       <DashboardSidebar role="client" />
 
-      <main className="flex-1 overflow-auto pt-20 md:pt-0">
-        <div className="p-4 sm:p-8 max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-8">Profile Settings</h1>
+      <main className="flex-1 overflow-auto px-8 py-8">
+        {/* TOP */}
+        <div className="mb-8">
+          <h1 className="text-[40px] font-black tracking-tight text-[#111111]">
+            Profile
+          </h1>
 
-          {/* Profile Card */}
-          <Card className="p-8 border border-primary/20 bg-card/50 mb-6">
-            {/* Avatar Section */}
-            <div className="flex flex-col sm:flex-row items-center gap-6 pb-8 border-b border-border/50 mb-8">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <User className="w-10 h-10 text-foreground" />
-              </div>
-              <div className="flex-1 text-center sm:text-left">
-                <h2 className="text-2xl font-bold text-foreground mb-1">{user?.name}</h2>
-                <p className="text-muted-foreground">{user?.email}</p>
-                <p className="text-sm text-muted-foreground mt-2">
-                  Member since {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Unknown'}
-                </p>
-              </div>
-              <Button variant="outline" className="border-border/50">
-                Change Avatar
-              </Button>
+          <p className="text-[14px] text-gray-400 mt-1">
+            View all your profile details here.
+          </p>
+        </div>
+
+        {/* MAIN GRID */}
+        <div className="grid grid-cols-1 xl:grid-cols-[330px_1fr] gap-5">
+          {/* LEFT CARD */}
+          <div className="  bg-transparent p-7 ">
+            {/* NAME */}
+            <div className="text-center">
+              <h2 className="text-[28px] font-black text-[#111111]">
+                Ummar Farooq
+              </h2>
+
+              <p className="text-[13px] text-orange-500 mt-1">Premium User</p>
             </div>
 
-            {/* Form */}
-            {message && (
-              <div className="mb-6 p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
-                {message}
-              </div>
-            )}
+            {/* IMAGE */}
+            <div className="mt-10 flex justify-center">
+              <div className="relative group">
+                {/* GLOW */}
+                <div className="absolute inset-0 rounded-full bg-orange-100 blur-3xl opacity-0 group-hover:opacity-100 transition-all duration-500" />
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Full Name</label>
-                  <Input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    disabled={isLoading}
-                    className="bg-secondary/20 border-border/50"
-                    icon={<User className="w-4 h-4" />}
-                  />
+                {/* HIDDEN INPUT */}
+                <input
+                  type="file"
+                  accept="image/*"
+                  id="profile-upload"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+
+                    if (file) {
+                      setProfileImage(URL.createObjectURL(file));
+                    }
+                  }}
+                />
+
+                {/* OUTER BORDER */}
+                <div className="relative p-[10px] rounded-full border border-[#e4e8ee] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+                  {/* INNER RING */}
+                  <div className="p-[8px] rounded-full border border-[#edf1f5] bg-[#fafbfc]">
+                    {/* IMAGE */}
+                    <div className="relative w-[240px] h-[240px] rounded-full overflow-hidden bg-[#f5f7fb]">
+                      {profileImage ? (
+                        <img
+                          src={profileImage}
+                          alt="Profile"
+                          className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center">
+                          <div className="w-24 h-24 rounded-full border border-[#e5e7eb] bg-white flex items-center justify-center">
+                            <User className="w-11 h-11 text-gray-300" />
+                          </div>
+
+                          <p className="text-[13px] text-gray-400 mt-5 font-medium">
+                            Upload Profile Photo
+                          </p>
+                        </div>
+                      )}
+
+                      {/* OVERLAY */}
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-500" />
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Email Address</label>
-                  <Input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    disabled={isLoading}
-                    className="bg-secondary/20 border-border/50"
-                    icon={<Mail className="w-4 h-4" />}
-                  />
+
+                {/* UPLOAD BUTTON */}
+                <label
+                  htmlFor="profile-upload"
+                  className="absolute bottom-5 right-5 group/upload"
+                >
+                  <div className="relative overflow-hidden w-16 h-16 rounded-full border border-[#111827] bg-[#111827] text-white flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.2)] cursor-pointer transition-all duration-500 hover:scale-105">
+                    {/* ORANGE FILL */}
+                    <span className="absolute inset-0 overflow-hidden rounded-full">
+                      <span className="absolute left-[-130%] top-0 h-[260%] w-[220%] rotate-[20deg] bg-orange-500 transition-all duration-700 ease-out group-hover/upload:left-[-10%]" />
+                    </span>
+
+                    {/* ICON */}
+                    <Camera className="relative z-10 w-5 h-5" />
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT CARD */}
+          <div className="rounded-[28px] border border-gray-200 bg-white p-8 shadow-sm relative">
+            {/* ACTIVE DOT */}
+            <div className="absolute top-6 right-6 w-3 h-3 rounded-full bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.5)]" />
+
+            <h2 className="text-[20px] font-bold text-[#111111] mb-8">
+              Bio & other details
+            </h2>
+
+            {/* GRID */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-10">
+              {[
+                {
+                  title: "Member ID",
+                  value: "LA147344",
+                },
+
+                {
+                  title: "Account Type",
+                  value: "Premium Business Member",
+                },
+
+                {
+                  title: "Referral Network",
+                  value: "320 Active Members",
+                },
+
+                {
+                  title: "Business Category",
+                  value: "MLM & Wellness Network",
+                },
+
+                {
+                  title: "Wallet Status",
+                  value: "Active & Verified",
+                },
+
+                {
+                  title: "Joining Date",
+                  value: "15 May 2026",
+                },
+
+                {
+                  title: "City or Region",
+                  value: "Tirupathi, Andhra Pradesh",
+                },
+              ].map((item, index) => (
+                <div key={index} className="border-b border-gray-100 pb-4">
+                  <p className="text-[12px] text-gray-400 mb-2">{item.title}</p>
+
+                  <h3 className="text-[15px] font-semibold text-[#111111]">
+                    {item.value}
+                  </h3>
+                </div>
+              ))}
+
+              {/* AVAILABILITY */}
+              <div className="border-b border-gray-100 pb-4">
+                <p className="text-[12px] text-gray-400 mb-2">Availability</p>
+
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 border border-green-100">
+                  <div className="w-2 h-2 rounded-full bg-green-500" />
+
+                  <span className="text-[13px] text-green-600 font-medium">
+                    Available for collaboration
+                  </span>
                 </div>
               </div>
 
-              {/* User Info Display */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-lg bg-secondary/20 border border-border/50">
-                <div>
-                  <p className="text-xs text-muted-foreground mb-1">User ID</p>
-                  <p className="text-sm font-mono text-foreground">{user?.id}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground mb-1">Account Type</p>
-                  <p className="text-sm font-medium text-foreground capitalize">{user?.role} Account</p>
-                </div>
+              {/* BADGES */}
+              <div className="border-b border-gray-100 pb-4">
+                <p className="text-[12px] text-gray-400 mb-2">Badges</p>
+
+                <span className="text-[14px] text-sky-500 font-medium">
+                  Top Collaborator
+                </span>
               </div>
 
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="w-full bg-primary hover:bg-primary/90 gap-2"
+              {/* TAGS */}
+              <div className="border-b border-gray-100 pb-4">
+                <p className="text-[12px] text-gray-400 mb-2">Tags</p>
+
+                <span className="text-[14px] text-[#111111]">
+                  #Drill, #Melancholic, #Rap-US
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* SOCIAL MEDIA */}
+        <div className="mt-5 rounded-[28px] border border-gray-200 bg-white p-7 shadow-sm">
+          <h2 className="text-[18px] font-bold text-[#111111] mb-6">
+            Social Media
+          </h2>
+
+          <div className="flex items-center gap-4">
+            {[
+              {
+                icon: Youtube,
+                color: "hover:text-red-500",
+              },
+              {
+                icon: Instagram,
+                color: "hover:text-pink-500",
+              },
+              {
+                icon: Music2,
+                color: "hover:text-black",
+              },
+            ].map((item, index) => (
+              <button
+                key={index}
+                className={`w-12 h-12 rounded-full border border-gray-200 bg-[#fafafa] flex items-center justify-center text-gray-500 ${item.color} transition-all duration-300 hover:scale-110`}
               >
-                {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-                {isLoading ? 'Saving...' : 'Save Changes'}
-              </Button>
-            </form>
-          </Card>
-
-          {/* Danger Zone */}
-          <Card className="p-6 border border-destructive/20 bg-destructive/5">
-            <h3 className="text-lg font-bold text-foreground mb-2">Danger Zone</h3>
-            <p className="text-sm text-muted-foreground mb-4">Once you delete your account, there is no going back.</p>
-            <Button variant="destructive" size="sm">
-              Delete Account
-            </Button>
-          </Card>
+                <item.icon className="w-5 h-5" />
+              </button>
+            ))}
+          </div>
         </div>
       </main>
     </div>

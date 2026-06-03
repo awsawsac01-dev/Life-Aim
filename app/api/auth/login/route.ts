@@ -8,7 +8,6 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { email, password, role } = body;
 
-    // Validation
     if (!email || !password) {
       return NextResponse.json(
         { success: false, message: 'Email and password required' },
@@ -16,7 +15,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Try real backend first
     try {
       const response = await fetch(`${BACKEND_URL}/api/v1/auth/login`, {
         method: 'POST',
@@ -32,7 +30,6 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(data, { status: response.status });
       }
 
-      // Create response with token cookie
       const res = NextResponse.json(data, { status: 200 });
       
       if (data.token) {
@@ -46,7 +43,6 @@ export async function POST(req: NextRequest) {
 
       return res;
     } catch (backendError) {
-      // Fallback to mock data for testing
       const mockUser = mockUsers[email] || {
         id: Math.random().toString(36).substr(2, 9),
         email,

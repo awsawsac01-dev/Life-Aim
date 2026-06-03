@@ -15,7 +15,6 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // Try real backend first
     try {
       const response = await fetch(`${BACKEND_URL}/api/v1/auth/me`, {
         method: 'GET',
@@ -33,7 +32,6 @@ export async function GET(req: NextRequest) {
 
       return NextResponse.json(data);
     } catch (backendError) {
-      // Fallback to mock user for testing
       const mockUser = {
         id: '1',
         email: 'client@example.com',

@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useAuth } from '@/app/context/AuthContext';
-import { useRouter } from 'next/navigation';
-import { DashboardSidebar } from '@/components/DashboardSidebar';
+import React from "react";
+import { useAuth } from "@/app/context/AuthContext";
+import { useRouter } from "next/navigation";
+import { DashboardSidebar } from "@/components/DashboardSidebar";
 
 export default function ClientDashboardLayout({
   children,
@@ -15,7 +15,7 @@ export default function ClientDashboardLayout({
 
   React.useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.push('/auth/signin');
+      router.push("/auth/signin");
     }
   }, [isLoading, isAuthenticated, router]);
 
@@ -32,16 +32,14 @@ export default function ClientDashboardLayout({
     );
   }
 
-  if (!isAuthenticated || user?.role !== 'client') {
+  if (!isAuthenticated || user?.role !== "client") {
     return null;
   }
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
       <DashboardSidebar role="client" />
-      <main className="flex-1 flex flex-col overflow-hidden">
-        {children}
-      </main>
+      <main className="flex-1 flex flex-col overflow-hidden">{children}</main>
     </div>
   );
 }

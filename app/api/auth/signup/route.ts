@@ -7,8 +7,6 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { email, password, name, role } = body;
-
-    // Validation
     if (!email || !password || !name || !role) {
       return NextResponse.json(
         { success: false, message: 'Missing required fields' },
@@ -31,8 +29,6 @@ export async function POST(req: NextRequest) {
       if (!response.ok) {
         return NextResponse.json(data, { status: response.status });
       }
-
-      // Create response with token cookie
       const res = NextResponse.json(data, { status: 201 });
       
       if (data.token) {
@@ -46,7 +42,6 @@ export async function POST(req: NextRequest) {
 
       return res;
     } catch (backendError) {
-      // Fallback to mock data for testing
       const mockUser = {
         id: Math.random().toString(36).substr(2, 9),
         email,

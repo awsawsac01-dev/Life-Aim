@@ -1,4 +1,3 @@
-// Mock data for testing
 export const mockUsers: Record<string, any> = {
   'client@example.com': {
     id: '1',
